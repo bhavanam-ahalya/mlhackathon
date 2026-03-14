@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Smart Study Habit Analyzer</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background-image:url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+background-size:cover;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* logout button */
+
+.logout-btn{
+position:absolute;
+top:15px;
+right:15px;
+width:auto;
+padding:4px 10px;
+font-size:12px;
+background:#ff4d4d;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* main container */
+
+.container{
+background:white;
+padding:40px;
+border-radius:10px;
+width:400px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* inputs */
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+/* predict button */
+
+button{
+width:95%;
+padding:12px;
+background:#4facfe;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* study quote */
+
+.quote{
+margin-top:10px;
+font-size:14px;
+color:#555;
+font-style:italic;
+}
+
+/* floating chat icon */
+
+#chat-icon{
+position:fixed;
+bottom:20px;
+right:20px;
+width:50px;
+height:50px;
+background:#4facfe;
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+cursor:pointer;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* chatbox */
+
+#chatbox{
+position:fixed;
+bottom:80px;
+right:20px;
+width:260px;
+background:white;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+display:none;
+flex-direction:column;
+overflow:hidden;
+}
+
+.chat-header{
+background:#4facfe;
+color:white;
+padding:10px;
+font-weight:bold;
+text-align:center;
+}
+
+#chat-messages{
+height:160px;
+overflow-y:auto;
+padding:10px;
+font-size:14px;
+}
+
+#chat-input{
+border:none;
+border-top:1px solid #ddd;
+padding:8px;
+width:100%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+<div class="container">
+
+<h2>Smart Study Habit Analyzer</h2>
+
+<div class="quote">
+"Small daily improvements lead to stunning results."
+</div>
+
+<input id="studytime" placeholder="Study Time (1-4)">
+<input id="absences" placeholder="Absences">
+<input id="freetime" placeholder="Free Time">
+<input id="goout" placeholder="Social Activity">
+<input id="health" placeholder="Health">
+
+<button onclick="predict()">Predict</button>
+
+</div>
+
+<!-- AI chat button -->
+
+<div id="chat-icon" onclick="toggleChat()">💬</div>
+
+<!-- chatbox -->
+
+<div id="chatbox">
+
+<div class="chat-header">
+AI Study Assistant
+</div>
+
+<div id="chat-messages"></div>
+
+<input id="chat-input" placeholder="Ask study questions..." onkeypress="handleKey(event)">
+
+</div>
+
+<script>
+
+/* logout */
+
+function logout(){
+localStorage.removeItem("loggedIn")
+window.location.href="login.html"
+}
+
+/* prediction (UNCHANGED) */
+
+function predict(){
+
+const data={
+studytime:parseFloat(document.getElementById("studytime").value),
+absences:parseFloat(document.getElementById("absences").value),
+freetime:parseFloat(document.getElementById("freetime").value),
+goout:parseFloat(document.getElementById("goout").value),
+health:parseFloat(document.getElementById("health").value)
+};
+
+fetch("http://127.0.0.1:5000/predict",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+})
+.then(response=>response.json())
+.then(result=>{
+
+localStorage.setItem("prediction",result.Exam_Readiness)
+localStorage.setItem("productivity",result.Productivity)
+localStorage.setItem("recommendations",JSON.stringify(result.Recommendations))
+localStorage.setItem("studyplan",JSON.stringify(result.StudyPlan))
+
+localStorage.setItem("studytime",data.studytime)
+localStorage.setItem("absences",data.absences)
+localStorage.setItem("freetime",data.freetime)
+localStorage.setItem("goout",data.goout)
+localStorage.setItem("health",data.health)
+
+window.location.href="graph.html"
+
+})
+
+}
+
+/* chatbox */
+
+function toggleChat(){
+const box=document.getElementById("chatbox")
+
+if(box.style.display==="none" || box.style.display===""){
+box.style.display="flex"
+}else{
+box.style.display="none"
+}
+}
+
+/* chat enter key */
+
+function handleKey(e){
+
+if(e.key==="Enter"){
+
+const input=document.getElementById("chat-input")
+const message=input.value
+
+addMessage("You",message)
+
+const reply=getBotReply(message)
+
+addMessage("AI",reply)
+
+input.value=""
+}
+}
+
+function addMessage(sender,text){
+
+const container=document.getElementById("chat-messages")
+
+const msg=document.createElement("div")
+
+msg.innerHTML="<b>"+sender+":</b> "+text
+
+container.appendChild(msg)
+
+container.scrollTop=container.scrollHeight
+}
+
+/* smarter AI responses */
+
+function getBotReply(msg){
+
+msg=msg.toLowerCase()
+
+if(msg.includes("hello") || msg.includes("hi"))
+return "Hello! 😊 How can I help with your studies?"
+
+if(msg.includes("focus"))
+return "Try the Pomodoro technique: 25 minutes study and 5 minute break."
+
+if(msg.includes("exam"))
+return "Start revising key topics and practice mock tests."
+
+if(msg.includes("motivation"))
+return "Remember: Success comes from consistent daily effort."
+
+if(msg.includes("study plan"))
+return "Divide your subjects into smaller goals and revise regularly."
+
+if(msg.includes("tired"))
+return "Take a short break, stretch, and drink water."
+
+if(msg.includes("time management"))
+return "Create a timetable and prioritize difficult subjects first."
+
+return "That's interesting! Tell me more about your study challenge."
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Login - Smart Study Analyzer</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:
+linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url("https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg");
+background-size:cover;
+background-position:center;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:12px;
+width:350px;
+text-align:center;
+box-shadow:0px 10px 25px rgba(0,0,0,0.3);
+}
+
+img{
+width:70px;
+margin-bottom:10px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:95%;
+padding:12px;
+background:#4facfe;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:15px;
+}
+
+button:hover{
+background:#2f8ef3;
+}
+
+a{
+text-decoration:none;
+color:#4facfe;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+
+<h2>Login</h2>
+
+<input id="username" placeholder="Username">
+
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>New user? <a href="signup.html">Create Account</a></p>
+
+</div>
+
+<script>
+
+function login(){
+
+const data={
+username:document.getElementById("username").value,
+password:document.getElementById("password").value
+}
+
+fetch("http://127.0.0.1:5000/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+})
+.then(res=>res.json())
+.then(result=>{
+
+if(result.status==="success"){
+
+window.location.href="index.html"
+
+}else{
+
+alert("Invalid username or password")
+
+}
+
+})
+.catch(()=>{
+alert("Server not running. Start Flask server.")
+})
+
+}
+
+</script>
+
+</body>
+</html>

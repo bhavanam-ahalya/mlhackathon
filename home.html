@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Smart Study Habit Analyzer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* background */
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+background-size:cover;
+background-position:center;
+color:white;
+overflow:hidden;
+}
+
+/* floating shapes */
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,0.15);
+}
+
+.circle1{
+width:180px;
+height:180px;
+top:8%;
+left:10%;
+}
+
+.circle2{
+width:140px;
+height:140px;
+bottom:10%;
+right:12%;
+}
+
+.circle3{
+width:100px;
+height:100px;
+bottom:20%;
+left:25%;
+}
+
+/* card container */
+
+.container{
+text-align:center;
+background:rgba(255,255,255,0.1);
+padding:60px;
+border-radius:18px;
+backdrop-filter:blur(15px);
+box-shadow:0 10px 35px rgba(0,0,0,0.4);
+width:460px;
+}
+
+/* title */
+
+h1{
+font-size:36px;
+margin-bottom:10px;
+font-weight:600;
+}
+
+/* subtitle */
+
+p{
+font-size:16px;
+opacity:0.9;
+margin-bottom:20px;
+}
+
+/* illustration */
+
+img{
+width:120px;
+margin-bottom:15px;
+}
+
+/* features */
+
+.features{
+margin-top:20px;
+font-size:15px;
+line-height:28px;
+}
+
+/* button */
+
+button{
+margin-top:35px;
+padding:15px 40px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ffffff;
+color:#2575fc;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 6px 18px rgba(0,0,0,0.3);
+}
+
+/* footer text */
+
+.footer{
+margin-top:20px;
+font-size:13px;
+opacity:0.7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<div class="container">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+
+<h1>Smart Study Habit Analyzer</h1>
+
+<p>AI-powered system that analyzes your study habits and predicts exam readiness.</p>
+
+<div class="features">
+📊 Study Pattern Analysis<br>
+🤖 AI Recommendations<br>
+📈 Productivity Insights
+</div>
+
+<button onclick="startApp()">Get Started</button>
+
+<div class="footer">
+AI Powered Student Productivity Tool
+</div>
+
+</div>
+
+<script>
+
+function startApp(){
+window.location.href="login.html"
+}
+
+</script>
+
+</body>
+
+</html>

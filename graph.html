@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Study Analysis Result</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background-image:url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b");
+background-size:cover;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.logout-btn{
+position:absolute;
+top:20px;
+right:20px;
+padding:8px 16px;
+background:#ff4d4d;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:12px;
+width:550px;
+box-shadow:0px 10px 25px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+.section{
+margin-top:20px;
+padding:15px;
+background:#f4f6f9;
+border-radius:8px;
+text-align:left;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+background:#4facfe;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+<div class="container">
+
+<h2>Study Analysis Result</h2>
+
+<div class="section">
+<p><b>Predicted Exam Score:</b> <span id="score"></span></p>
+<p><b>Productivity:</b> <span id="prod"></span></p>
+</div>
+
+<div class="section">
+<h3>Recommendations</h3>
+<p id="rec"></p>
+</div>
+
+<div class="section">
+<h3>Study Habit Graph</h3>
+<canvas id="chart"></canvas>
+</div>
+
+<button onclick="viewPlan()">View Study Plan</button>
+<button onclick="goBack()">Back</button>
+
+</div>
+
+<script>
+
+function logout(){
+localStorage.removeItem("loggedIn")
+window.location.href="login.html"
+}
+
+document.getElementById("score").innerText=localStorage.getItem("prediction")
+document.getElementById("prod").innerText=localStorage.getItem("productivity")
+
+const rec = JSON.parse(localStorage.getItem("recommendations"))
+document.getElementById("rec").innerText = rec.join(", ")
+
+const studytime=parseFloat(localStorage.getItem("studytime"))
+const absences=parseFloat(localStorage.getItem("absences"))
+const freetime=parseFloat(localStorage.getItem("freetime"))
+const goout=parseFloat(localStorage.getItem("goout"))
+const health=parseFloat(localStorage.getItem("health"))
+
+new Chart(document.getElementById("chart"),{
+
+type:"bar",
+
+data:{
+labels:["Study Time","Absences","Free Time","Social Activity","Health"],
+
+datasets:[{
+label:"Study Pattern",
+data:[studytime,absences,freetime,goout,health],
+backgroundColor:[
+"#4facfe",
+"#43e97b",
+"#fbc2eb",
+"#fddb92",
+"#a1c4fd"
+]
+}]
+}
+
+})
+
+function goBack(){
+window.location.href="index.html"
+}
+
+function viewPlan(){
+window.location.href="studyplan.html"
+}
+
+</script>
+
+</body>
+</html>
